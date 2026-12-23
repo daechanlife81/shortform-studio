@@ -1,0 +1,13 @@
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+@import '@fontsource-variable/pretendard/dynamic-subset.css';
+:root{--sl-font:'Geist Variable','Pretendard Variable',sans-serif;--sl-font-mono:'Geist Mono Variable',monospace;--sl-color-accent-low:#09333e;--sl-color-accent:#06b6d4;--sl-color-accent-high:#77eaff;--sl-color-bg:#0a0b0e;--sl-color-bg-nav:#0e1014;--sl-color-bg-sidebar:#101115;--sl-content-width:48rem}
+:root[data-theme=light]{--sl-color-accent-low:#e4f9ff;--sl-color-accent:#04708b;--sl-color-accent-high:#07546a;--sl-color-bg:white;--sl-color-bg-nav:#f8fafb;--sl-color-bg-sidebar:#f6f9fc}
+:root{word-break:keep-all;overflow-wrap:anywhere}
+.site-title{letter-spacing:-.045em;color:var(--sl-color-white)}
+.sl-markdown-content{line-height:1.88;letter-spacing:-.01em}
+.sl-markdown-content h2{letter-spacing:-.04em;font-size:1.55rem}
+.sl-markdown-content p:first-child{font-size:1.16rem;color:var(--sl-color-white)}
+.sl-markdown-content iframe{display:block;border:0;width:min(100%,19rem);aspect-ratio:9/16;margin-inline:auto}
+.sl-markdown-content a{ text-underline-offset:.19em }
+:focus-visible{outline:3px solid var(--sl-color-accent-high);outline-offset:4px}

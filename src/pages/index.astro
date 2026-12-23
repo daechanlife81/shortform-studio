@@ -1,0 +1,58 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import {films} from '../films.mjs';
+import '../styles/home.css';
+const base='/shortform-studio/';
+const link=(slug:string)=>base+'guide/'+slug+'/';
+const steps=[
+ ['기획','sourcing','어떤 질문을 남길까?','메리 셀레스트호에 남아 있던 것과 사라진 것을 두 목록으로 나눕니다. 시청자가 직접 단서를 연결할 수 있는 질문을 고릅니다.','사건 기록','배에 남은 물건 목록'],
+ ['검증','evidence','어디까지 사실일까?','구명정이 없었다는 기록은 확인할 수 있습니다. 왜 배에서 내렸는지는 여러 가설이 남아 있습니다. 둘을 분리해 원고에 표시합니다.','물건 목록','근거가 연결된 문장'],
+ ['원고','script','첫 장면에서 무엇을 보여 줄까?','움직이는 배와 텅 빈 갑판을 나란히 보여 줍니다. 그다음 발견 날짜, 사람 수, 사라진 구명정을 장면마다 하나씩 배치합니다.','검증한 문장','장면별 대본'],
+ ['편집','timing','어디에서 화면을 넘길까?','녹음에서 구명정이라는 말이 들리는 위치를 찾습니다. 빈 난간으로 시선을 옮긴 후 다음 단서가 나오도록 자막과 장면 시간을 맞춥니다.','음성·장면','세로 영상과 자막'],
+ ['발행','publish','시청자에게 보이는 영상은 맞을까?','채널과 완성본을 대조합니다. 업로드 뒤에는 발급된 영상 번호로 처리 상태와 공개 여부를 확인해 같은 영상이 두 번 올라가는 일을 막습니다.','검증된 영상','공개 영상 주소'],
+ ['분석','metrics','다음 편에서 바꿀 것은?','같은 기간의 미스터리 편을 모읍니다. 첫 단서가 나오기 전에 시청자가 떠났다면 다음 편에서는 그 단서를 앞당겨 봅니다.','시청 지속 기록','다음 편의 가설']
+];
+---
+<StarlightPage frontmatter={{title:'한 편의 숏폼이 만들어지기까지',template:'splash',description:'다섯 채널의 공개 영상과 함께 기획, 근거 확인, 제작, 발행, 성과 분석을 배우는 한국어 매뉴얼입니다.',pagefind:false}}>
+<div class="studio">
+  <nav aria-label="둘러보기"><a href="#timeline">제작 과정</a><a href="#series">다섯 채널</a><a href={link('welcome')}>매뉴얼 ↗</a></nav>
+  <section class="intro">
+    <div class="lead">
+      <div class="mono"><i></i> SHORTFORM STUDIO &nbsp; / &nbsp; FIELD GUIDE</div>
+      <h1>하나의 질문이<br/><em>한 편의 숏폼</em>으로.</h1>
+      <p>배는 남았는데, 열 명은 어디로 갔을까요?<br/>첫 단서부터 마지막 자막까지, 다섯 채널의<br class="wide"/> 실제 영상으로 제작 과정을 따라가 보세요.</p>
+      <div class="actions"><a class="primary" href="#timeline">제작 과정 보기 ↓</a><a href={link('quickstart')}>10분 실습 시작 ↗</a></div>
+    </div>
+    <div class="monitor">
+      <div class="mono bar"><span>PREVIEW &nbsp; / &nbsp; 01</span><span>9:16 &nbsp; · &nbsp; 01:07</span></div>
+      <div class="stage">
+        {[3,2,0].map((n,i)=><a href={link(films[n][0])} class={'still still'+i} aria-label={films[n][2]}><img loading={i===2?"eager":"lazy"} width="400" height="711" fetchpriority={i===2?'high':'low'} src={base+'covers/'+films[n][0]+'.webp'} alt=""/>{i===2&&<b>▶</b>}</a>)}
+      </div>
+      <div class="mono transport"><span>01</span><div>{Array.from({length:72},(_,i)=><s style={'height:'+(3+Math.abs(Math.sin(i*.25)*Math.cos(i*7))*27)+'px'}/>)}</div><span>09</span></div>
+    </div>
+  </section>
+  <section id="timeline">
+    <div class="mono">01 &nbsp; / &nbsp; WORKFLOW</div>
+    <h2>한 편의 제작 타임라인</h2>
+    <div class="steps">{steps.map(([name],i)=><button type="button" aria-controls={'step'+i} aria-pressed={i===0}><span>0{i+1}</span>{name}</button>)}</div>
+    {steps.map(([name,slug,title,body,input,output],i)=><div class="step" id={'step'+i} hidden={i>0}>
+      <div><h3>{title}</h3><p>{body}</p><a href={link(slug)}>{name} 매뉴얼 읽기 ↗</a></div>
+      <aside><span class="mono">INPUT</span>{input}<span class="mono">↓ &nbsp; OUTPUT</span>{output}</aside>
+    </div>)}
+  </section>
+  <section id="series"><div class="mono">02 &nbsp; / &nbsp; SELECTED SHORTS</div>
+    <h2>다섯 채널, 다섯 가지 질문</h2>
+    <div class="films">{films.map(([slug,channel,title])=><a href={link(slug)}><img loading="lazy" width="1080" height="1920" src={base+'covers/'+slug+'.webp'} alt=""/><small>{channel}</small>{title}</a>)}</div>
+  </section>
+  <section class="end"><h2>직접 한 편을 기획해 보세요.</h2><a class="primary" href={link('welcome')}>전체 매뉴얼 열기 ↗</a></section>
+</div>
+</StarlightPage>
+<script>
+  const steps = document.querySelectorAll<HTMLButtonElement>('.steps button');
+  steps.forEach((button,i)=>button.addEventListener('click',()=>{
+    steps.forEach((b,j)=>{
+      b.setAttribute('aria-pressed',String(i===j));
+      document.getElementById('step'+j)!.hidden = i!==j;
+    });
+  }));
+</script>
