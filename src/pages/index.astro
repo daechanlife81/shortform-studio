@@ -26,7 +26,7 @@ const steps=[
     <div class="monitor">
       <div class="mono bar"><span>PREVIEW &nbsp; / &nbsp; 01</span><span>9:16 &nbsp; · &nbsp; 01:07</span></div>
       <div class="stage">
-        {[3,2,0].map((n,i)=><a href={link(films[n][0])} class={'still still'+i} aria-label={films[n][2]}><img width="1080" height="1920" fetchpriority={i===2?'high':'low'} src={base+'covers/'+films[n][0]+'.webp'} alt=""/>{i===2&&<b>▶</b>}</a>)}
+        {[3,2,0].map((n,i)=><a href={link(films[n][0])} class={'still still'+i} aria-label={films[n][2]}><img loading={i===2?"eager":"lazy"} width="400" height="711" fetchpriority={i===2?'high':'low'} src={base+'covers/'+films[n][0]+'.webp'} alt=""/>{i===2&&<b>▶</b>}</a>)}
       </div>
       <div class="mono transport"><span>01</span><div>{Array.from({length:72},(_,i)=><s style={'height:'+(3+Math.abs(Math.sin(i*.25)*Math.cos(i*7))*27)+'px'}/>)}</div><span>09</span></div>
     </div>

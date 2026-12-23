@@ -5,6 +5,7 @@ export default defineConfig({
   site: "https://daechanlife81.github.io",
   base: "/shortform-studio",
   trailingSlash: "always",
+  build: {inlineStylesheets:'always'},
   integrations: [starlight({
     components: {ThemeProvider: "./src/Theme.astro"},
     title: "ShortForm Studio", favicon: "/mark.svg",

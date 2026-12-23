@@ -17,7 +17,7 @@ for (const [file,label] of Object.entries(groups)) {
   }
 }
 for (const [slug,channel,title,id,date,duration,desc,guide,question,answer,ref,url,more] of films) {
-  await sharp('src/assets/'+slug+'.jpg').resize(560).webp({quality:84}).toFile('public/covers/'+slug+'.webp');
+  await sharp('src/assets/'+slug+'.jpg').resize(400).webp({quality:78}).toFile('public/covers/'+slug+'.webp');
   const embed='https://www.youtube-nocookie.com/embed/'+id;
   const text = `${desc}
 
